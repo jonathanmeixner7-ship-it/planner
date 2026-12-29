@@ -260,7 +260,7 @@ function glas(c,f,t){if(!GL[0].naturalWidth||!GL[1].naturalWidth)return;const x=
     if(f.st>.12){const g=x.createLinearGradient(170,0,192,0);g.addColorStop(0,'rgba(150,205,255,.35)');g.addColorStop(.5,'rgba(235,247,255,.85)');g.addColorStop(1,'rgba(120,185,250,.35)');x.fillStyle=g;x.beginPath();x.moveTo(173,0);x.lineTo(189,0);x.lineTo(186+Math.sin(t*30),y+4);x.lineTo(176+Math.sin(t*26),y+4);x.fill()}
     x.beginPath();ed(-1);ed(1);const g=x.createLinearGradient(L,0,R,0);g.addColorStop(0,'rgba(70,150,235,.85)');g.addColorStop(.45,'rgba(170,218,255,.9)');g.addColorStop(1,'rgba(60,135,225,.85)');
     x.beginPath();for(let i=0;i<=48;i++){const a=i/48*2*Math.PI,X=181+h*Math.cos(a);x.lineTo(X,y+wv(X)+ry*Math.sin(a))}x.fillStyle=g;x.fill();x.strokeStyle='rgba(235,248,255,.55)';x.lineWidth=1.5;x.stroke();x.globalAlpha=.35;x.drawImage(GL[0],0,0);x.globalAlpha=1}}
-addEventListener('scroll',()=>kick(),{passive:true});addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+addEventListener('scroll',()=>kick(),{passive:true,capture:true});addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 /* Funken beim Abhaken */
 let fc=null,sparks=[];
 function burst(el,n=22){if(!el||calm())return;const r=el.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2;if(!fc){fc=document.createElement('canvas');fc.id='fc';fc.setAttribute('aria-hidden','true')}(($('#dlg').open&&$('#dlg'))||document.body).append(fc);const q=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*q;fc.height=innerHeight*q;
@@ -283,7 +283,7 @@ heute:{
   <div class="orb ${x>=100?'all':''}" role="img" aria-label="${x} von 100 Punkten"><svg viewBox="0 0 200 200"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".5" stop-color="#ff4a4a"/><stop offset="1" stop-color="#d3122f"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="84"/><g data-fx="ring" transform="rotate(-90 100 100)"><circle class="on" cx="100" cy="100" r="84" pathLength="100"/></g><circle class="hi" cx="100" cy="100" r="91.500"/><circle class="hi in" cx="100" cy="100" r="76.500"/><path class="sp" d="${arc(88,3.5,4.6)}"/></svg><b data-fx="score">${x}</b></div>
   <p class="ins">${nx?`Als Nächstes ${nx[0]}: <b>${esc(etitle(nx[1]))}</b>, ${span(nx[1])}`:einsicht()||(d===t?'Heute steht nichts mehr an.':'Hier kannst du alles nachtragen.')}</p>
   <div class="strip">${[-6,-5,-4,-3,-2,-1,0].map(i=>{const a=add(t,i),s=score(a);return`<button class="${a===d?'on':''}" data-a="day" data-d="${a}" aria-label="${nice(a)}, ${s} Punkte"><span>${DOW[wd(a)]}</span><i style="--p:${s}"><b>${D(a).getDate()}</b></i></button>`}).join('')}</div>`}],
- warn:['s6',()=>{const y=add(today(),-1),n=cur===today()&&since()<today()?openN(y):0;return n?`<button class="warn" data-a="day" data-d="${y}"><span><b>Gestern ${n>1?'sind':'ist'} noch ${n} offen</b><small>Kurz bestätigen, sonst zählt es nicht.</small></span>${ic('ri')}</button>`:''}],
+ warn:['s6',()=>{if(SB&&/iPhone|iPad/.test(navigator.userAgent)&&!solo())return`<a class="warn" href="#erinnerungen"><span><b>Als App aufs Handy holen</b><small>Ohne Browser-Leiste, mit Mitteilungen.</small></span>${ic('ri')}</a>`;const y=add(today(),-1),n=cur===today()&&since()<today()?openN(y):0;return n?`<button class="warn" data-a="day" data-d="${y}"><span><b>Gestern ${n>1?'sind':'ist'} noch ${n} offen</b><small>Kurz bestätigen, sonst zählt es nicht.</small></span>${ic('ri')}</button>`:''}],
  water:['s2 h fig',()=>{const g=C().water,w=day(cur).w||0;return cap('Wasser',`${w} von ${g}`)+art('w',w/g)+`<div class="duo"><button class="btn sq" data-a="w" data-n="-1" aria-label="Ein Glas weniger">–</button><button class="btn" data-a="w" data-n="1">+ 1 Glas</button></div>`}],
  prot:['s2 h fig',()=>{const g=C().prot,p=day(cur).p||0;return cap('Eiweiß',`${p} von ${g} g`)+art('p',p/g)+`<div class="duo tre"><button class="btn sq" data-a="p" data-n="-10" aria-label="10 Gramm weniger">–</button><button class="btn" data-a="p" data-n="10" aria-label="10 Gramm mehr">+10</button><button class="btn" data-a="p" data-n="30" aria-label="30 Gramm mehr">+30</button></div>`}],
  sleep:['s2 h fig',()=>{const g=C().sleep,s=day(cur).s||0,z=A0+A1*g/SMAX;fx('dial','dial',s/SMAX);return cap('Schlaf',`Ziel ${g}`)+`<div class="dial">${art('s',s/g)}<svg id="dial" data-fx="dial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-label="Schlaf in Stunden" aria-valuemin="0" aria-valuemax="${SMAX}" aria-valuenow="${s}"><path class="tr" d="${arc(86,A0,A0+A1)}"/><path class="gz" d="M${pol(79,z)}L${pol(93,z)}"/><path class="on"/><circle class="kn" r="10"/></svg></div><p class="val"><b>${s?Math.floor(s)+':'+p2(s%1*60):'–'}</b><span>${!s?'Zieh am Punkt':s>=g?'Gute Nacht.':s>=g-1.5?'Fast genug.':'Kurze Nacht.'}</span></p>`}],
@@ -332,10 +332,25 @@ function paint(el,html,local){if(last[el.id]===html)return;const a=document.acti
   const dr=$$('[data-draft],[data-enter]',el).map(e=>[e.id,e.value]);
   const sc=$$('.heat',el).map(e=>e.scrollLeft);el.innerHTML=html;last[el.id]=html;dr.forEach(([i,v])=>{const e=$('#'+i,el);if(e)e.value=v});$$('.heat',el).forEach((e,i)=>e.scrollLeft=sc[i]||0);
   if(keep?.id){const e=document.getElementById(keep.id);if(e){e.value=keep.v;e.focus({preventScroll:true});if(keep.s)try{e.setSelectionRange(...keep.s)}catch{}}}}
+/* ---------- Verhalten wie eine echte App ---------- */
+const hoch=w=>$('#view').scrollTo({top:0,behavior:w?'smooth':'instant'});
+for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dragstart',e=>e.preventDefault());
+/* Tastatur: Fenster rücken darüber, danach steht alles wieder genau wie vorher */
+if(window.visualViewport){const kb=()=>{const v=visualViewport,h=Math.max(0,innerHeight-v.height-v.offsetTop);document.body.style.setProperty('--kb',(h>90?h:0)+'px');document.body.classList.toggle('tippt',innerHeight-v.height>90)};visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))scrollTo(0,0)},60));
+/* Aktiver Reiter nochmal angetippt: nach oben */
+document.addEventListener('click',e=>{const a=e.target.closest('nav a');if(a?.classList.contains('on')&&a.hash===location.hash){e.preventDefault();hoch(true)}});
+/* Zahl am App-Symbol: was heute noch offen ist */
+let bz=-1;const badge=()=>{if(!SB||!ready||!navigator.setAppBadge||typeof Notification==='undefined'||Notification.permission!=='granted')return;const n=left(today());if(n!==bz){bz=n;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}};
+/* Neue Fassung online: beim nächsten Öffnen von selbst laden, nie mitten im Tippen */
+const VER=document.querySelector('script[src*="app.js?v="]')?.src.split('v=')[1];let vz=Date.now();
+addEventListener('visibilitychange',async()=>{if(document.hidden||!VER||Date.now()-vz<6e4)return;vz=Date.now();try{const v=(await(await fetch('./?'+vz,{cache:'no-store'})).text()).match(/app\.js\?v=(\d+)/)?.[1];if(v&&v!==VER&&!pend.size&&!$('#dlg').open&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch{}});
 const tag=x=>document.body.style.setProperty('--tag',x/100);
 let raf=0,loc=false;
 function draw(local){loc=loc||!!local;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const l=loc;loc=false;render(l)})}
-function render(local){if(!ready&&!Object.keys(S.conf).length)return;const el=$('#view'),alt=shell;render2(local,el);if(alt!==shell){el.classList.remove('rein');void el.offsetWidth;el.classList.add('rein')}kick();paintFx(performance.now()/1000)}
+function render(local){if(!ready&&!Object.keys(S.conf).length)return;const el=$('#view'),alt=shell;render2(local,el);if(alt!==shell){el.classList.remove('rein');void el.offsetWidth;el.classList.add('rein')}kick();paintFx(performance.now()/1000);badge()}
 function render2(local,el){
   $('#nav').innerHTML=NAV.map(([k,l,i])=>`<a href="#${k}" class="${k===(SUB[view]||view)?'on':''}" ${k===view?'aria-current="page"':''}>${ic(i)}${l}</a>`).join('');
   if(TILES[view]){if(shell!==view){shell=view;for(const k in last)delete last[k];el.innerHTML='<div class="grid">'+Object.entries(TILES[view]).map(([k,[c]])=>`<section class="tile ${c}" id="t-${k}"></section>`).join('')+'</div>'}
@@ -462,7 +477,7 @@ const A={
 };
 async function save(filename,data){try{if(SB){const f=new File([data],filename,{type:'application/octet-stream'});if(navigator.canShare?.({files:[f]}))return void await navigator.share({files:[f]});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click()}else await caps.downloads.save({filename,data})}catch{toast('Nicht gespeichert.')}}
 Object.assign(A,{
- day(b){cur=b.dataset.d;scrollTo(0,0);draw(true)},more(){more=!more;draw(true)},rng(b){rng=+b.dataset.n;draw(true)},
+ day(b){cur=b.dataset.d;hoch();draw(true)},more(){more=!more;draw(true)},rng(b){rng=+b.dataset.n;draw(true)},
  w(b){if(+b.dataset.n>0&&(day(cur).w||0)+1===C().water)burst($('#t-water .art'),60);setDay(cur,{w:clamp((day(cur).w||0)+ +b.dataset.n,0,30)})},p(b){const o=day(cur).p||0,g=C().prot;if(o<g&&o+ +b.dataset.n>=g)burst($('#t-prot .art'),60);setDay(cur,{p:clamp((day(cur).p||0)+ +b.dataset.n,0,500)})},
  s(b){const s=day(cur).s;setDay(cur,{s:s?clamp(s+ +b.dataset.n,0,14):7})},chk(b){setDay(cur,{[b.dataset.k]:+b.dataset.n})},
  topD(b){const t=clone(day(cur).top||[]),i=+b.dataset.i;if(!t[i]?.t)return $('#top'+i).focus();t[i].d=!t[i].d;if(t[i].d)burst(b);setDay(cur,{top:t})},
@@ -511,7 +526,7 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='dial')return;const n={
 document.addEventListener('pointerup',e=>{if(!s)return;const d=e.clientX-s.x,o=s;s=null;if(d>6){noClick=Date.now();if(d>o.w*.6)A.evV(o.b);else $('i',o.b).style.transform=''}});document.addEventListener('pointercancel',()=>{if(s)$('i',s.b).style.transform='';s=null})}
 /* Letzter Besuch, damit der Dienst weiß, wann er anstupsen soll */
 const seen=()=>{if(!ready||document.hidden||Date.now()-(S.conf.seen?.at||0)<9e5)return;S.conf.seen={at:Date.now()};queue('conf','seen')};setInterval(seen,5000);addEventListener('visibilitychange',seen);
-function route(){const h=location.hash.slice(1);view=V[h]||TILES[h]||h==='woche'||h==='karten'||h==='notizen'?h:'heute';shell='';if(view==='heute')cur=today();if(view==='woche')wkScroll=true;scrollTo(0,0);draw(true)}
+function route(){const h=location.hash.slice(1);view=V[h]||TILES[h]||h==='woche'||h==='karten'||h==='notizen'?h:'heute';shell='';if(view==='heute')cur=today();if(view==='woche')wkScroll=true;hoch();draw(true)}
 addEventListener('hashchange',()=>{route();if(raf){cancelAnimationFrame(raf);raf=0}loc=false;render(true)});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='woche'||view==='karten'&&!$('#view').contains(document.activeElement))draw(true)},200)});
 let dd=today();setInterval(()=>{if(!ready||dg||$('#dlg').open)return;if(dd!==today()){if(cur===dd)cur=today();dd=today();wk=mon(dd)}if(view==='heute'||view==='woche'&&!$('#nI')?.value)draw()},20000);
 route();boot();

@@ -235,3 +235,16 @@ dialog{background:rgb(27 18 21/.94);-webkit-backdrop-filter:blur(24px);backdrop-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){.wh h1{font-size:25px;margin-right:0;white-space:nowrap}.wh{gap:8px}}
 @media(min-width:901px){#t-sleep{grid-column:span 2}}
+
+/* ---- Wie eine App: nichts zoomt, nichts verrutscht, nur der Inhalt scrollt ---- */
+html,body{overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+body{position:fixed;inset:0;height:auto;min-height:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+#view{position:absolute;inset:0;max-width:none;margin:0;overflow:hidden auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc(50% - 574px)) calc(104px + env(safe-area-inset-bottom))}
+#view::-webkit-scrollbar,.cal::-webkit-scrollbar,.bal::-webkit-scrollbar,.heat::-webkit-scrollbar{display:none}.cal,.heat{scrollbar-width:none}
+.cal,.tree,.heat,.bal,dialog{overscroll-behavior:contain}
+body:has(dialog[open]) #view{overflow:hidden}.tippt nav,.tippt #fab{visibility:hidden}
+.say{min-height:2.12em}.ins{min-height:2.8em}
+a,img,image{-webkit-user-drag:none}
+@media(max-width:640px){#view{padding-inline:12px}dialog{margin-bottom:var(--kb,0px);max-height:calc(100dvh - 24px - var(--kb,0px))}}
+dialog .wrap{display:flex;gap:8px}
