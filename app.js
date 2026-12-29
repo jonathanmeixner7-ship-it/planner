@@ -53,6 +53,7 @@ async function boot(){
 
 /* ---------- Handy-App: eigene Datenbank mit Zwischenspeicher, läuft auch ohne Netz ---------- */
 let SB=null;
+const ruf=async b=>{try{const r=await fetch(PLANNER.url+'/functions/v1/planner-erinnerung',{method:'POST',headers:{'Content-Type':'application/json',apikey:PLANNER.key},body:JSON.stringify(b)}),data=await r.json();return r.ok?{data}:{error:data}}catch(error){return{error}}};
 function sbDb(uid){const rd=k=>{try{return JSON.parse(localStorage[k])}catch{return null}},wr=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
   const CK='plan-c-'+uid,OK='plan-o-'+uid,subs=[];let cache=rd(CK),out=rd(OK)||{},busy=false,again=false,pull=true;
   const snap=c=>({docs:Object.entries(cache?.[c]||{}).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:!cache}}),emit=()=>subs.forEach(([c,f])=>f(snap(c)));
@@ -437,9 +438,9 @@ Object.assign(A,{
  nlAdd(){const i=$('#nI'),v=i.value.trim();if(!v)return i.focus();const p=parse(v);i.value='';if(!p.list){wk=mon(p.date);wkScroll=false}go([p])},ex(b){$('#nI').value=b.textContent;$('#nI').focus();pv()},
  dow(b){const x=clone(S.items[b.dataset.id]);if(x.dows?.length)delete x.dows;else x.dows=[0,1,2,3,4];put('items',b.dataset.id,x)},
  pT(b){const p={...PD,...S.conf.push};put('conf','push',{...p,[b.dataset.k]:!p[b.dataset.k]})},
- async pOn(b){b.disabled=true;try{if(await Notification.requestPermission()!=='granted')throw{m:'Mitteilungen sind nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen unter Mitteilungen.'};const{data,error}=await SB.functions.invoke('planner-erinnerung',{body:{key:true}});if(error)throw error;const r=await navigator.serviceWorker.ready,s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(data.key)});put('conf','sub-'+dev,{sub:s.toJSON()});put('conf','push',{...PD,...S.conf.push,tz:Intl.DateTimeFormat().resolvedOptions().timeZone});toast('Erinnerungen sind an.')}catch(e){b.disabled=false;toast(e?.m||'Das hat nicht geklappt. Versuch es gleich noch mal.')}},
+ async pOn(b){b.disabled=true;try{if(await Notification.requestPermission()!=='granted')throw{m:'Mitteilungen sind nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen unter Mitteilungen.'};const{data,error}=await ruf({key:true});if(error)throw error;const r=await navigator.serviceWorker.ready,s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(data.key)});put('conf','sub-'+dev,{sub:s.toJSON()});put('conf','push',{...PD,...S.conf.push,tz:Intl.DateTimeFormat().resolvedOptions().timeZone});toast('Erinnerungen sind an.')}catch(e){b.disabled=false;toast(e?.m||'Das hat nicht geklappt. Versuch es gleich noch mal.')}},
  async pOff(){try{(await(await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe()}catch{}del('conf','sub-'+dev);toast('Erinnerungen sind aus.')},
- async pTest(b){b.disabled=true;const{error}=await SB.functions.invoke('planner-erinnerung',{body:{test:true}});b.disabled=false;toast(error?'Der Test ging nicht raus.':'Unterwegs. Gleich kommt eine Mitteilung.')},
+ async pTest(b){b.disabled=true;const{error}=await ruf({test:true,token:(await SB.auth.getSession()).data.session?.access_token});b.disabled=false;toast(error?'Der Test ging nicht raus.':'Unterwegs. Gleich kommt eine Mitteilung.')},
  async out(){await SB.auth.signOut({scope:'local'});db.clear();location.hash='';location.reload()}
 });
 const pv=()=>{const v=$('#nI').value.trim();if(v)$('#nP').textContent=say(parse(v));else drawWeek()};
