@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mein Planner 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f2f1" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0a0b" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css?v=12291929">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div><i id="sync"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ffd36b"/></linearGradient><linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs></svg>
+<main id="view"><p class="load" id="load">Dein Planner wird geladen …</p></main>
+<nav id="nav" aria-label="Bereiche"></nav>
+<button id="fab" data-a="plus" aria-label="Eintragen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<dialog id="dlg" aria-label="Eintrag bearbeiten"></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="app.js?v=12291929"></script>
+</body>
+</html>
